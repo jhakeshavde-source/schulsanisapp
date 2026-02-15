@@ -1,4 +1,5 @@
 import { useAuth } from "@/hooks/use-auth";
+import { useNotifications } from "@/hooks/use-notifications";
 import { useAlerts, useCreateAlert } from "@/hooks/use-alerts";
 import { AlertCard } from "@/components/AlertCard";
 import { Loader2, MapPin, AlertTriangle, CheckCircle, Info } from "lucide-react";
@@ -11,6 +12,7 @@ import { format } from "date-fns";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  useNotifications();
 
   if (!user) return null;
 
