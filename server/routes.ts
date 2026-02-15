@@ -65,6 +65,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const input = api.alerts.create.input.parse(req.body);
       const alert = await storage.createAlert({ ...input, studentId: req.user!.id });
+      
+      // Notify paramedics via WebSocket
+      const io = req.app.get("io");
+      if (io) {
+        io.to("paramedics").emit("alert-received", {
+          ...alert,
+          student: req.user
+        });
+      }
+      
       res.status(201).json(alert);
     } catch (err) {
       if (err instanceof z.ZodError) {

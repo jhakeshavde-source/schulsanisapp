@@ -3,6 +3,7 @@ import { registerRoutes } from "./routes";
 import { setupVite } from "./vite";
 import { serveStatic } from "./static";
 import { storage } from "./storage";
+import { setupWebSockets } from "./socket";
 
 const app = express();
 app.use(express.json());
@@ -53,6 +54,10 @@ app.use((req, res, next) => {
 (async () => {
   // registerRoutes creates and returns the HTTP server
   const server = await registerRoutes(app);
+  
+  // Setup WebSockets
+  const io = setupWebSockets(server);
+  app.set("io", io);
 
   // Seed Admin User
   try {

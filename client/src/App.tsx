@@ -36,20 +36,16 @@ function RouterContent() {
       <Route path="/register" component={Register} />
 
       {/* Protected Routes Wrapper */}
-      <Route path="/">
-        <AuthenticatedLayout>
-          <Switch>
-            <ProtectedRoute path="/" component={Dashboard} />
-            <ProtectedRoute path="/alerts" component={Dashboard} allowedRoles={["paramedic", "admin"]} />
-            <ProtectedRoute path="/protocols" component={Protocols} allowedRoles={["paramedic", "admin"]} />
-            <ProtectedRoute path="/protocols/new" component={CreateProtocol} allowedRoles={["paramedic", "admin"]} />
-            {/* Protocol detail view could go here: /protocols/:id */}
-            <ProtectedRoute path="/users" component={Users} allowedRoles={["admin"]} />
-            <Route component={NotFound} />
-          </Switch>
-        </AuthenticatedLayout>
-      </Route>
-      <Route component={NotFound} />
+      <AuthenticatedLayout>
+        <Switch>
+          <ProtectedRoute path="/" component={Dashboard} />
+          <ProtectedRoute path="/alerts" component={Dashboard} allowedRoles={["paramedic", "admin"]} />
+          <ProtectedRoute path="/protocols" component={Protocols} allowedRoles={["paramedic", "admin"]} />
+          <ProtectedRoute path="/protocols/new" component={CreateProtocol} allowedRoles={["paramedic", "admin"]} />
+          <ProtectedRoute path="/users" component={Users} allowedRoles={["admin"]} />
+          <Route component={NotFound} />
+        </Switch>
+      </AuthenticatedLayout>
     </Switch>
   );
 }
