@@ -12,12 +12,18 @@ export function useAuth() {
   const { data: user, isLoading, error } = useQuery({
     queryKey: ["/api/user"],
     queryFn: async () => {
-      const res = await fetch(apiRoutes.auth.me.path);
-      if (res.status === 401) return null;
-      if (!res.ok) throw new Error("Failed to fetch user");
-      return await res.json() as User;
+      try {
+        const res = await fetch(apiRoutes.auth.me.path);
+        if (res.status === 401) return null;
+        if (!res.ok) throw new Error("Failed to fetch user");
+        return await res.json() as User;
+      } catch (err) {
+        console.error("Auth query error:", err);
+        return null;
+      }
     },
     retry: false,
+    staleTime: Infinity,
   });
 
   const loginMutation = useMutation({

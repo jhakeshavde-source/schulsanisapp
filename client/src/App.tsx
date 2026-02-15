@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -28,7 +28,7 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Router() {
+function RouterContent() {
   return (
     <Switch>
       {/* Public Routes */}
@@ -36,7 +36,7 @@ function Router() {
       <Route path="/register" component={Register} />
 
       {/* Protected Routes Wrapper */}
-      <Route path="/:rest*">
+      <Route path="/">
         <AuthenticatedLayout>
           <Switch>
             <ProtectedRoute path="/" component={Dashboard} />
@@ -49,6 +49,7 @@ function Router() {
           </Switch>
         </AuthenticatedLayout>
       </Route>
+      <Route component={NotFound} />
     </Switch>
   );
 }
@@ -58,7 +59,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Router />
+        <RouterContent />
       </TooltipProvider>
     </QueryClientProvider>
   );
