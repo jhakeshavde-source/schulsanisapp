@@ -1,9 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, type InsertUser, type User } from "@shared/schema"; // Ideally from routes but schema export is cleaner for types sometimes
-import { api as apiRoutes } from "@shared/routes"; // Use the routes manifest for paths
+import { insertUserSchema, type InsertUser, type User } from "@shared/schema";
+import { api as apiRoutes } from "@shared/routes";
 
-// We need to define types locally if not exported from shared/routes properly or infer them
-// For now, I will use the types from the schema which match the API
 type LoginCredentials = Pick<InsertUser, "username" | "password">;
 
 export function useAuth() {
@@ -50,7 +48,7 @@ export function useAuth() {
     },
     onSuccess: () => {
       queryClient.setQueryData(["/api/user"], null);
-      window.location.href = "/"; // Force redirect to login
+      window.location.href = "/login";
     },
   });
 

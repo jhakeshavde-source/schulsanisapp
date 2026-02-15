@@ -44,7 +44,7 @@ export function Sidebar() {
   ];
 
   return (
-    <div className="flex h-screen w-64 flex-col border-r bg-white shadow-sm">
+    <aside className="flex h-screen w-64 flex-col border-r bg-white shadow-sm">
       <div className="flex h-16 items-center border-b px-6">
         <Ambulance className="mr-2 h-6 w-6 text-primary" />
         <span className="text-lg font-bold tracking-tight">Schulsanitäter</span>
@@ -91,6 +91,6 @@ export function Sidebar() {
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
